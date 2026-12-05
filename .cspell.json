@@ -37,6 +37,10 @@
     "byweekday",
     "dtstart",
     "Souss",
+    "xact",
+    "hashtext",
+    "elevenchars",
+    "twelvechars",
     "tablename",
     "schemaname"
   ]

@@ -1,6 +1,6 @@
 DC := docker compose -f docker-compose.yml -f docker-compose.dev.yml
 
-.PHONY: up down reset migrate seed test e2e lint shell psql build
+.PHONY: up down reset migrate seed test e2e lint shell psql build create-admin
 
 up: .env
 	$(DC) up -d --build
@@ -38,3 +38,7 @@ build:
 .env:
 	cp .env.example .env
 	@echo "Created .env from .env.example: replace the placeholders."
+
+# usage: ADMIN_EMAIL=a@b.c ADMIN_NAME="Ada" ADMIN_PASSWORD='long passphrase' make create-admin
+create-admin:
+	$(DC) run --rm -e ADMIN_EMAIL -e ADMIN_NAME -e ADMIN_PASSWORD app pnpm db:create-admin
