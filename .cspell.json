@@ -1,0 +1,35 @@
+{
+  "version": "0.2",
+  "language": "en-US",
+  "ignorePaths": [
+    "pnpm-lock.yaml",
+    "messages/**",
+    "tests/fixtures/i18n/**",
+    ".next/**",
+    "node_modules/**"
+  ],
+  "words": [
+    "creno",
+    "drizzle",
+    "argon",
+    "pino",
+    "nodemailer",
+    "mailpit",
+    "tstzrange",
+    "gist",
+    "timestamptz",
+    "rrule",
+    "knip",
+    "jscpd",
+    "gitleaks",
+    "trivy",
+    "nonce",
+    "pgboss",
+    "zod",
+    "turbopack",
+    "vitest",
+    "Signed",
+    "nosniff",
+    "changeme"
+  ]
+}

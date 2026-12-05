@@ -1,0 +1,7 @@
+{
+  "path": ["src"],
+  "threshold": 3,
+  "minLines": 8,
+  "ignore": ["**/*.test.ts"],
+  "reporters": ["console"]
+}

@@ -1,0 +1,9 @@
+{
+  "entry": [
+    "src/app/**/{page,layout,route}.{ts,tsx}",
+    "scripts/*.mjs",
+    "src/server/config/index.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}"],
+  "ignoreDependencies": ["tailwindcss", "@tailwindcss/turbopack"]
+}
