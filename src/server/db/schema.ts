@@ -196,3 +196,14 @@ export const settings = pgTable('settings', {
   value: jsonb('value').notNull(),
   ...timestamps,
 });
+
+/** Failed login attempts, keyed by "email:<address>" or "ip:<address>" (S3). */
+export const loginAttempts = pgTable(
+  'login_attempts',
+  {
+    id: id(),
+    key: text('key').notNull(),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('login_attempts_key_at_idx').on(t.key, t.at)],
+);
