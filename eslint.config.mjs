@@ -9,7 +9,15 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   prettier,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', '.remember/**', 'design/**']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+    '.remember/**',
+    'design/**',
+    'coverage/**',
+  ]),
   {
     // Architecture layers (plan section 3). Grows with the features folder.
     files: ['src/**/*.{ts,tsx}'],
