@@ -1,7 +1,18 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { SESSION_COOKIE } from '@/features/auth/domain/sessions';
+
+// Reachable without a session. The real check happens server-side; this is a fast redirect.
+const PUBLIC_PREFIXES = ['/login', '/invitation', '/reset', '/setup', '/api/health'];
+
+const isPublic = (path: string) =>
+  PUBLIC_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
 
 // S14: security headers on every response, nonce-based CSP.
 export function proxy(request: NextRequest) {
+  if (!isPublic(request.nextUrl.pathname) && !request.cookies.has(SESSION_COOKIE)) {
+    return NextResponse.redirect(new URL('/login', request.url));
+  }
+
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV !== 'production';
   const csp = [
