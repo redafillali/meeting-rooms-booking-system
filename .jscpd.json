@@ -1,7 +1,8 @@
 {
-  "path": ["src"],
+  "path": ["src", "scripts"],
+  "format": ["typescript", "tsx"],
   "threshold": 3,
   "minLines": 8,
-  "ignore": ["**/*.test.ts"],
+  "ignore": ["**/migrations/**", "**/*.test.ts"],
   "reporters": ["console"]
 }

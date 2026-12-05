@@ -4,7 +4,7 @@ import type { Db } from '@/server/db/client';
 
 type Overrides<T> = Partial<T>;
 
-export function userFactory(db: Db) {
+function userFactory(db: Db) {
   return async (o: Overrides<typeof schema.users.$inferInsert> = {}) => {
     const [row] = await db
       .insert(schema.users)
@@ -14,7 +14,7 @@ export function userFactory(db: Db) {
   };
 }
 
-export function siteFactory(db: Db) {
+function siteFactory(db: Db) {
   return async (o: Overrides<typeof schema.sites.$inferInsert> = {}) => {
     const [row] = await db
       .insert(schema.sites)
@@ -24,7 +24,7 @@ export function siteFactory(db: Db) {
   };
 }
 
-export function roomFactory(db: Db) {
+function roomFactory(db: Db) {
   return async (o: Overrides<typeof schema.rooms.$inferInsert> = {}) => {
     const siteId = o.siteId ?? (await siteFactory(db)()).id;
     const [row] = await db
@@ -40,7 +40,7 @@ export function period(startIso: string, endIso: string): string {
   return `[${startIso},${endIso})`;
 }
 
-export function bookingFactory(db: Db) {
+function bookingFactory(db: Db) {
   return async (o: Overrides<typeof schema.bookings.$inferInsert> & { period: string }) => {
     const roomId = o.roomId ?? (await roomFactory(db)()).id;
     const ownerId = o.ownerId ?? (await userFactory(db)()).id;

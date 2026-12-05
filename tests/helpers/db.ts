@@ -2,7 +2,7 @@ import { sql } from 'drizzle-orm';
 import { createDb } from '@/server/db/client';
 
 /** Same server as DATABASE_URL, but the dedicated test database. */
-export function testDatabaseUrl(): string {
+function testDatabaseUrl(): string {
   const url = new URL(process.env.DATABASE_URL ?? '');
   url.pathname = '/creno_test';
   return url.toString();

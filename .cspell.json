@@ -31,6 +31,9 @@
     "vitest",
     "Signed",
     "nosniff",
-    "changeme"
+    "changeme",
+    "Souss",
+    "tablename",
+    "schemaname"
   ]
 }
