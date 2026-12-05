@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "title": "Creno",
+    "description": "Réservation de salles de réunion open source"
+  },
+  "Login": {
+    "title": "Connexion",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "error": {
+      "invalid_credentials": "Adresse e-mail ou mot de passe incorrect.",
+      "rate_limited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "Home": {
+    "welcome": "Bienvenue, {name}",
+    "signOut": "Se déconnecter"
+  }
+}

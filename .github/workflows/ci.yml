@@ -27,6 +27,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm format:check
       - run: pnpm check:ascii
+      - run: pnpm check:i18n
       - run: pnpm check:spell
       - run: pnpm check:dup
       - run: pnpm check:unused

@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "title": "Creno",
+    "description": "Open source meeting room booking"
+  },
+  "Login": {
+    "title": "Sign in",
+    "email": "E-mail address",
+    "password": "Password",
+    "submit": "Sign in",
+    "error": {
+      "invalid_credentials": "Incorrect e-mail address or password.",
+      "rate_limited": "Too many attempts. Try again in a few minutes.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Home": {
+    "welcome": "Welcome, {name}",
+    "signOut": "Sign out"
+  }
+}
