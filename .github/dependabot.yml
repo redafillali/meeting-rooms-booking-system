@@ -5,6 +5,10 @@ updates:
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
     commit-message: { prefix: 'deps', include: scope }
+    ignore:
+      # Types must match the runtime in .nvmrc (Node 24 LTS); bump them together.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
