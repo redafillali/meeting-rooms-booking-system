@@ -1,0 +1,27 @@
+# --- Outils IA / assistants de code ---
+# Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+# Plugins mémoire / index
+.remember/
+.repowise/
+.superpowers/
+# Autres assistants
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.codex/
+.clinerules
+.continue/
+.github/copilot-instructions.md
+.copilot/
+.gemini/
+.roo/
+.kilocode/
+design/
