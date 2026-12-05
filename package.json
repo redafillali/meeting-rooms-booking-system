@@ -21,11 +21,14 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@date-fns/tz": "^1.5.0",
+    "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.0",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "rrule": "^2.8.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
