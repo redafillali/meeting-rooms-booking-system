@@ -49,14 +49,39 @@ describe('login', () => {
     });
   });
 
-  it('throttles an account after 5 failures, even with the right password', async () => {
+  it('throttles an (account, IP) pair after 5 failures, even with the right password', async () => {
     await make.user({ email: 'ada@example.test', passwordHash: await hashPassword(PASSWORD) });
-    for (let i = 0; i < 5; i++)
-      await attempt('ada@example.test', 'wrong password!!', `10.0.1.${i}`);
-    expect(await attempt('ada@example.test', PASSWORD, '10.0.9.9')).toEqual({
+    for (let i = 0; i < 5; i++) await attempt('ada@example.test', 'wrong password!!', '10.0.1.1');
+    expect(await attempt('ada@example.test', PASSWORD, '10.0.1.1')).toEqual({
       ok: false,
       error: 'rate_limited',
     });
+  });
+
+  it('does not let strangers lock the owner out from another IP', async () => {
+    await make.user({ email: 'ada@example.test', passwordHash: await hashPassword(PASSWORD) });
+    for (let i = 0; i < 5; i++) await attempt('ada@example.test', 'wrong password!!', '66.6.6.6');
+    expect((await attempt('ada@example.test', PASSWORD, '10.0.0.7')).ok).toBe(true);
+  });
+
+  it('caps an account across many IPs at 50 failures', async () => {
+    await make.user({ email: 'ada@example.test', passwordHash: await hashPassword(PASSWORD) });
+    for (let i = 0; i < 50; i++)
+      await attempt('ada@example.test', 'wrong password!!', `10.1.${i}.1`);
+    expect(await attempt('ada@example.test', PASSWORD, '10.9.9.9')).toEqual({
+      ok: false,
+      error: 'rate_limited',
+    });
+  });
+
+  it('counts parallel attempts atomically: only 5 get through to a password check', async () => {
+    await make.user({ email: 'ada@example.test', passwordHash: await hashPassword(PASSWORD) });
+    const results = await Promise.all(
+      Array.from({ length: 15 }, () => attempt('ada@example.test', 'wrong password!!', '10.0.5.5')),
+    );
+    const errors = results.map((r) => (r.ok ? 'ok' : r.error));
+    expect(errors.filter((e) => e === 'invalid_credentials')).toHaveLength(5);
+    expect(errors.filter((e) => e === 'rate_limited')).toHaveLength(10);
   });
 
   it('throttles an IP after 20 failures across accounts', async () => {

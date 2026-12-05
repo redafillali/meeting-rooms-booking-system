@@ -1,4 +1,4 @@
-import { and, eq, gte, sql } from 'drizzle-orm';
+import { and, eq, gte, inArray, or, sql } from 'drizzle-orm';
 import type { Db } from '@/server/db/client';
 import { loginAttempts, sessions, users } from '@/server/db/schema';
 
@@ -43,20 +43,42 @@ export async function deleteSessionsForUser(db: Db, userId: string) {
   await db.delete(sessions).where(eq(sessions.userId, userId));
 }
 
-export async function recordFailure(db: Db, keys: string[], at: Date) {
-  await db.insert(loginAttempts).values(keys.map((key) => ({ key, at })));
+/**
+ * Counts and records an attempt in one step, under a per-key lock, so parallel requests
+ * cannot all pass the check before any of them is counted. Returns the reserved row ids,
+ * or null when a limit is already reached. The row stays as a failure unless released.
+ */
+export async function reserveAttempts(
+  db: Db,
+  limits: { key: string; max: number }[],
+  since: Date,
+  now: Date,
+): Promise<string[] | null> {
+  return db.transaction(async (tx) => {
+    // Sorted so concurrent callers always take locks in the same order (no deadlock).
+    for (const { key } of [...limits].sort((a, b) => a.key.localeCompare(b.key))) {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${key}))`);
+    }
+    for (const { key, max } of limits) {
+      const recent = await tx
+        .select({ id: loginAttempts.id })
+        .from(loginAttempts)
+        .where(and(eq(loginAttempts.key, key), gte(loginAttempts.at, since)));
+      if (recent.length >= max) return null;
+    }
+    const rows = await tx
+      .insert(loginAttempts)
+      .values(limits.map(({ key }) => ({ key, at: now })))
+      .returning({ id: loginAttempts.id });
+    return rows.map((r) => r.id);
+  });
 }
 
-export async function countFailures(db: Db, key: string, since: Date): Promise<number> {
-  const rows = await db
-    .select({ id: loginAttempts.id })
-    .from(loginAttempts)
-    .where(and(eq(loginAttempts.key, key), gte(loginAttempts.at, since)));
-  return rows.length;
-}
-
-export async function clearFailures(db: Db, key: string) {
-  await db.delete(loginAttempts).where(eq(loginAttempts.key, key));
+/** After a successful login: drop this attempt and the pair's earlier failures. */
+export async function releaseAttempts(db: Db, ids: string[], pairKey: string) {
+  await db
+    .delete(loginAttempts)
+    .where(or(inArray(loginAttempts.id, ids), eq(loginAttempts.key, pairKey)));
 }
 
 export async function findLoginUser(db: Db, email: string) {
