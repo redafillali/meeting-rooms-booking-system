@@ -1,0 +1,19 @@
+services:
+  db:
+    ports:
+      - '127.0.0.1:5432:5432'
+
+  app:
+    build:
+      target: dev
+    read_only: false
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    tmpfs: []
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '127.0.0.1:8025:8025'
