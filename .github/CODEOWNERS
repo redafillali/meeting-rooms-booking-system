@@ -1,0 +1,5 @@
+# Review required from the owners for security-sensitive paths.
+/src/server/policies/ @redaelfillali
+/src/server/db/migrations/ @redaelfillali
+/.github/ @redaelfillali
+/SECURITY.md @redaelfillali
