@@ -2,6 +2,7 @@
   "version": "0.2",
   "language": "en-US",
   "ignorePaths": [
+    "src/server/db/migrations/**",
     "pnpm-lock.yaml",
     "messages/**",
     "tests/fixtures/i18n/**",
