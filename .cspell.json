@@ -32,6 +32,10 @@
     "Signed",
     "nosniff",
     "changeme",
+    "BYDAY",
+    "DTSTART",
+    "byweekday",
+    "dtstart",
     "Souss",
     "tablename",
     "schemaname"
