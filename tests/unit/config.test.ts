@@ -8,6 +8,7 @@ const valid = {
   SMTP_HOST: 'mailpit',
   SMTP_PORT: '1025',
   SMTP_FROM: 'creno@example.test',
+  TRUSTED_PROXY_HOPS: '1',
 };
 
 describe('parseConfig', () => {
@@ -23,6 +24,12 @@ describe('parseConfig', () => {
   ])('rejects invalid %s without leaking values', (key, patch) => {
     expect(() => parseConfig({ ...valid, ...patch })).toThrow(key);
     expect(() => parseConfig({ ...valid, ...patch })).not.toThrow(/short|mysql/);
+  });
+
+  it('requires TRUSTED_PROXY_HOPS to be set explicitly', () => {
+    const rest: Record<string, string> = { ...valid };
+    delete rest.TRUSTED_PROXY_HOPS;
+    expect(() => parseConfig(rest)).toThrow('TRUSTED_PROXY_HOPS');
   });
 
   it('rejects a missing variable', () => {

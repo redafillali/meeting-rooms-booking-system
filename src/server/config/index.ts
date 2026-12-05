@@ -13,8 +13,11 @@ export const envSchema = z.object({
   SMTP_HOST: z.string().min(1),
   SMTP_PORT: z.coerce.number().int().positive(),
   SMTP_FROM: z.email(),
-  /** Reverse proxies in front of the app that append to X-Forwarded-For (0 disables it). */
-  TRUSTED_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
+  /**
+   * Reverse proxies in front of the app that append to X-Forwarded-For. Required, no default:
+   * a wrong guess lets clients choose their own address. Use 0 only when no proxy is in front.
+   */
+  TRUSTED_PROXY_HOPS: z.coerce.number().int().min(0).max(5),
 });
 
 export type Config = z.infer<typeof envSchema>;

@@ -75,10 +75,14 @@ export async function reserveAttempts(
 }
 
 /** After a successful login: drop this attempt and the pair's earlier failures. */
-export async function releaseAttempts(db: Db, ids: string[], pairKey: string) {
+export async function releaseAttempts(db: Db, ids: string[], pairKey: string | null) {
   await db
     .delete(loginAttempts)
-    .where(or(inArray(loginAttempts.id, ids), eq(loginAttempts.key, pairKey)));
+    .where(
+      pairKey
+        ? or(inArray(loginAttempts.id, ids), eq(loginAttempts.key, pairKey))
+        : inArray(loginAttempts.id, ids),
+    );
 }
 
 export async function findLoginUser(db: Db, email: string) {

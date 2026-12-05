@@ -20,7 +20,7 @@ const getDummyHash = () => (dummyHash ??= hashPassword('not-a-real-password-for-
 /** One generic error for every failure except throttling, which is not account-specific. */
 export async function login(
   db: Db,
-  input: { email: unknown; password: unknown; ip: string },
+  input: { email: unknown; password: unknown; ip: string | null },
   now = new Date(),
 ): Promise<LoginResult> {
   const parsed = loginSchema.safeParse(input);
@@ -38,6 +38,6 @@ export async function login(
   if (!user || !valid || user.status !== 'active') {
     return { ok: false, error: 'invalid_credentials' }; // the reserved rows stay as the failure
   }
-  await repo.releaseAttempts(db, reserved, pairKey(email, input.ip));
+  await repo.releaseAttempts(db, reserved, input.ip ? pairKey(email, input.ip) : null);
   return { ok: true, token: await startSession(db, user.id, now) };
 }

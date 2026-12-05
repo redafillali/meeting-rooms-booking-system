@@ -8,7 +8,7 @@ const make = createFactories(db);
 const PASSWORD = 'a long passphrase here';
 const t0 = new Date('2026-01-01T09:00:00Z');
 const at = (minutes: number) => new Date(t0.getTime() + minutes * 60_000);
-const attempt = (email: string, password: string, ip = '10.0.0.1', now = t0) =>
+const attempt = (email: string, password: string, ip: string | null = '10.0.0.1', now = t0) =>
   login(db, { email, password, ip }, now);
 
 beforeEach(() => resetDb(db));
@@ -102,6 +102,21 @@ describe('login', () => {
     expect(await attempt('ada@example.test', 'wrong password!!', '10.0.9.9', at(17))).toEqual({
       ok: false,
       error: 'invalid_credentials',
+    });
+  });
+
+  it('does not pool clients with an unknown IP into one shared bucket', async () => {
+    await make.user({ email: 'ada@example.test', passwordHash: await hashPassword(PASSWORD) });
+    for (let i = 0; i < 25; i++) await attempt(`u${i}@example.test`, 'wrong password!!', null);
+    expect((await attempt('ada@example.test', PASSWORD, null)).ok).toBe(true);
+  });
+
+  it('still caps an account at 50 failures when the IP is unknown', async () => {
+    await make.user({ email: 'ada@example.test', passwordHash: await hashPassword(PASSWORD) });
+    for (let i = 0; i < 50; i++) await attempt('ada@example.test', 'wrong password!!', null);
+    expect(await attempt('ada@example.test', PASSWORD, null)).toEqual({
+      ok: false,
+      error: 'rate_limited',
     });
   });
 });

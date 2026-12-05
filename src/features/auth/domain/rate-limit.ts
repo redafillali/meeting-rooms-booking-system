@@ -9,10 +9,14 @@ export const emailKey = (email: string) => `email:${email}`;
 export const ipKey = (ip: string) => `ip:${ip}`;
 export const pairKey = (email: string, ip: string) => `pair:${email}|${ip}`;
 
-export function loginLimits(email: string, ip: string) {
+/**
+ * Without a known IP, the IP and pair limits are skipped: folding every such client into one
+ * shared bucket would let anyone lock all of them out. The account ceiling still applies.
+ */
+export function loginLimits(email: string, ip: string | null) {
   return [
-    { key: pairKey(email, ip), max: MAX_FAILURES_PER_PAIR },
+    ...(ip ? [{ key: pairKey(email, ip), max: MAX_FAILURES_PER_PAIR }] : []),
     { key: emailKey(email), max: MAX_FAILURES_PER_ACCOUNT },
-    { key: ipKey(ip), max: MAX_FAILURES_PER_IP },
+    ...(ip ? [{ key: ipKey(ip), max: MAX_FAILURES_PER_IP }] : []),
   ];
 }
