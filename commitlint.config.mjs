@@ -24,6 +24,8 @@ const scopes = [
   'ci',
   'docs',
   'config',
+  'deps',
+  'deps-dev',
 ];
 
 const config = {

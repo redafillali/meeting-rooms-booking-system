@@ -13,7 +13,7 @@ Docker, Docker Compose and Git are the only prerequisites. Run `make up`, then u
 - Update with `git pull --rebase origin main`. Never merge `main` into your branch.
 - Commits follow Conventional Commits: `type(scope): subject`, signed off with `git commit -s` (Developer Certificate of Origin).
   - Types: feat, fix, docs, refactor, perf, test, build, ci, chore, security, deps.
-  - Scopes: auth, users, rooms, bookings, notifications, ui, db, i18n, docker, ci, docs, config.
+  - Scopes: auth, users, rooms, bookings, notifications, ui, db, i18n, docker, ci, docs, config, deps, deps-dev (the last two are for the dependency bot).
 - The pull request title follows the same format (it becomes the squashed commit).
 
 ## Quality gates
