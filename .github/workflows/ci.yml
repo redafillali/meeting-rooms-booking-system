@@ -43,7 +43,8 @@ jobs:
       - name: Unit and integration tests in the dev image
         run: |
           docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
-          docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm app pnpm test
+          # root: the runner owns the bind-mounted checkout, the image user does not.
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm --user root app pnpm test
 
   image:
     runs-on: ubuntu-latest

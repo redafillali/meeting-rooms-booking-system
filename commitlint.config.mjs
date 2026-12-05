@@ -30,6 +30,8 @@ const scopes = [
 
 const config = {
   extends: ['@commitlint/config-conventional'],
+  // Bot titles ("Bump x from 1 to 2") are generated; the DCO trailer is still present.
+  ignores: [(message) => message.includes('Signed-off-by: dependabot[bot]')],
   rules: {
     'type-enum': [2, 'always', types],
     'scope-enum': [2, 'always', scopes],
