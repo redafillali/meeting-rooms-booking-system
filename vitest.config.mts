@@ -8,5 +8,10 @@ export default defineConfig({
     globalSetup: ['tests/helpers/global-setup.ts'],
     // Integration files share one database, so they run one after another.
     fileParallelism: false,
+    coverage: {
+      provider: 'v8',
+      include: ['src/features/*/domain/**', 'src/server/policies/**'],
+      thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
+    },
   },
 });
