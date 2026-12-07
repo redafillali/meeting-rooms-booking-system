@@ -10,3 +10,5 @@ design
 .remember
 .claude
 *.md
+test-results
+playwright-report

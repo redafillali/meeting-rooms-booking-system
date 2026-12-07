@@ -104,5 +104,10 @@
         "generic": "Une erreur est survenue. Veuillez réessayer."
       }
     }
+  },
+  "Locale": {
+    "label": "Langue",
+    "en": "English",
+    "fr": "Français"
   }
 }

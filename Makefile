@@ -20,8 +20,9 @@ seed:
 test:
 	$(DC) run --rm app pnpm test
 
-e2e:
-	$(DC) run --rm app pnpm test:e2e
+e2e: .env
+	$(DC) --profile e2e up -d --build --wait app-e2e
+	$(DC) --profile e2e run --rm --build e2e
 
 lint:
 	$(DC) run --rm app sh -c "pnpm lint && pnpm typecheck && pnpm format:check"

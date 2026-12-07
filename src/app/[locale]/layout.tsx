@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
+import { LocaleSwitcher } from '@/components/locale-switcher';
 import { routing } from '@/i18n/routing';
 import './globals.css';
 
@@ -30,7 +31,10 @@ export default async function LocaleLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <LocaleSwitcher />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

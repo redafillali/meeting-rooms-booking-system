@@ -17,3 +17,39 @@ services:
     image: axllent/mailpit:latest
     ports:
       - '127.0.0.1:8025:8025'
+
+  # End-to-end stack: a second app on its own database (creno_test), started by `make e2e`.
+  app-e2e:
+    profiles: [e2e]
+    build:
+      context: .
+      target: dev
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://creno:${POSTGRES_PASSWORD}@db:5432/creno_test
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/api/health || exit 1']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  e2e:
+    profiles: [e2e]
+    build:
+      context: .
+      target: e2e
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://creno:${POSTGRES_PASSWORD}@db:5432/creno_test
+      E2E_BASE_URL: http://app-e2e:3000
+      MAILPIT_URL: http://mailpit:8025
+    depends_on:
+      app-e2e:
+        condition: service_healthy
+    volumes:
+      - ./test-results:/app/test-results

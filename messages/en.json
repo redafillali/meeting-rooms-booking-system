@@ -104,5 +104,10 @@
         "generic": "Something went wrong. Please try again."
       }
     }
+  },
+  "Locale": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français"
   }
 }

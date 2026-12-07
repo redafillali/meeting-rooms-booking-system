@@ -1,0 +1,47 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { ADMIN, resetDatabase } from './support/db';
+import { signIn } from './support/auth';
+
+test.beforeEach(resetDatabase);
+
+async function expectNoViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+  ).toEqual([]);
+}
+
+for (const locale of ['en', 'fr']) {
+  test(`public pages have no WCAG A/AA violations (${locale})`, async ({ page }) => {
+    for (const path of [
+      'login',
+      'reset',
+      'reset/some-token-value-for-the-form',
+      'invitation/some-token-value-for-the-form',
+    ]) {
+      await page.goto(`/${locale}/${path}`);
+      await page.locator('form').waitFor();
+      await expectNoViolations(page);
+    }
+  });
+
+  test(`signed-in pages have no WCAG A/AA violations (${locale})`, async ({ page }) => {
+    await signIn(page, ADMIN.email, ADMIN.password, locale);
+    await expectNoViolations(page);
+    await page.goto(`/${locale}/users`);
+    await page.locator('table').waitFor();
+    await expectNoViolations(page);
+  });
+}
+
+test('every form control has an accessible name and the page has one main landmark', async ({
+  page,
+}) => {
+  await page.goto('/en/login');
+  await expect(page.getByRole('main')).toHaveCount(1);
+  await expect(page.getByLabel('E-mail address')).toBeVisible();
+  await expect(page.getByLabel('Password')).toBeVisible();
+});
