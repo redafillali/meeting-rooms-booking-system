@@ -8,6 +8,7 @@ export const PERMISSIONS = [
   'users:invite',
   'users:change_role',
   'users:deactivate',
+  'rooms:view',
   'sites:manage',
   'equipment:manage',
   'rooms:manage',
@@ -21,7 +22,12 @@ export const PERMISSIONS = [
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-const own: Permission[] = ['bookings:create', 'bookings:update_own', 'bookings:cancel_own'];
+const own: Permission[] = [
+  'rooms:view',
+  'bookings:create',
+  'bookings:update_own',
+  'bookings:cancel_own',
+];
 const anyBooking: Permission[] = ['bookings:update_any', 'bookings:cancel_any'];
 
 /** The role/permission matrix, as data. */

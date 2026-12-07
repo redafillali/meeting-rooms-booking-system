@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { revokeUserSessions } from '@/features/auth';
 import type { Db } from '@/server/db/client';
+import { insertAudit } from '@/server/audit';
 import { can, type Actor } from '@/server/policies';
 import * as repo from './repository';
 import { changeRoleSchema, setActiveSchema } from './schemas';
@@ -56,9 +57,10 @@ export async function changeRole(db: Db, actor: Actor, input: unknown): Promise<
     await repo.updateRole(tx, userId, role);
     // S2: a privilege change ends the user's sessions so the new role applies on next login.
     await revokeUserSessions(tx, userId);
-    await repo.insertAudit(tx, {
+    await insertAudit(tx, {
       actorId: actor.id,
       action: 'user.role_changed',
+      entity: 'user',
       entityId: userId,
       details: { from: target.role, to: role },
     });
@@ -74,9 +76,10 @@ export async function setUserActive(db: Db, actor: Actor, input: unknown): Promi
     if ((target.status === 'active') === active) return;
     await repo.updateStatus(tx, userId, active ? 'active' : 'deactivated');
     if (!active) await revokeUserSessions(tx, userId);
-    await repo.insertAudit(tx, {
+    await insertAudit(tx, {
       actorId: actor.id,
       action: active ? 'user.reactivated' : 'user.deactivated',
+      entity: 'user',
       entityId: userId,
       details: {},
     });

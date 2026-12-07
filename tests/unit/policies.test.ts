@@ -16,6 +16,7 @@ const expected: [Permission, boolean, boolean, boolean][] = [
   ['users:invite', true, false, false],
   ['users:change_role', true, false, false],
   ['users:deactivate', true, false, false],
+  ['rooms:view', true, true, true],
   ['sites:manage', true, false, false],
   ['equipment:manage', true, true, false],
   ['rooms:manage', true, true, false],

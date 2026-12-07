@@ -18,7 +18,7 @@ function siteFactory(db: Db) {
   return async (o: Overrides<typeof schema.sites.$inferInsert> = {}) => {
     const [row] = await db
       .insert(schema.sites)
-      .values({ name: 'Test Site', timezone: 'Africa/Casablanca', ...o })
+      .values({ name: `Test Site ${randomUUID()}`, timezone: 'Africa/Casablanca', ...o })
       .returning();
     return row!;
   };

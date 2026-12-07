@@ -1,6 +1,6 @@
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import type { Db } from '@/server/db/client';
-import { auditLog, invitations, users } from '@/server/db/schema';
+import { invitations, users } from '@/server/db/schema';
 
 export async function countAdmins(db: Db): Promise<number> {
   return (await db.select({ id: users.id }).from(users).where(eq(users.role, 'admin'))).length;
@@ -86,12 +86,4 @@ export async function updateStatus(
   status: (typeof users.$inferSelect)['status'],
 ) {
   await db.update(users).set({ status }).where(eq(users.id, id));
-}
-
-/** S8: append-only trail of role changes and deactivations. */
-export async function insertAudit(
-  db: Db,
-  row: { actorId: string; action: string; entityId: string; details: Record<string, unknown> },
-) {
-  await db.insert(auditLog).values({ ...row, entity: 'user' });
 }

@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
+  check,
   customType,
   index,
   integer,
@@ -79,13 +80,17 @@ export const sessions = pgTable(
   (t) => [index('sessions_user_idx').on(t.userId)],
 );
 
-export const sites = pgTable('sites', {
-  id: id(),
-  name: text('name').notNull(),
-  timezone: text('timezone').notNull(),
-  address: text('address'),
-  ...timestamps,
-});
+export const sites = pgTable(
+  'sites',
+  {
+    id: id(),
+    name: text('name').notNull(),
+    timezone: text('timezone').notNull(),
+    address: text('address'),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('sites_name_lower_idx').on(sql`lower(${t.name})`)],
+);
 
 export const rooms = pgTable(
   'rooms',
@@ -104,14 +109,23 @@ export const rooms = pgTable(
     rules: jsonb('rules').$type<Record<string, unknown>>().notNull().default({}),
     ...timestamps,
   },
-  (t) => [index('rooms_site_idx').on(t.siteId)],
+  (t) => [
+    index('rooms_site_idx').on(t.siteId),
+    uniqueIndex('rooms_site_name_lower_idx').on(t.siteId, sql`lower(${t.name})`),
+    check('rooms_capacity_positive', sql`${t.capacity} > 0`),
+    check('rooms_hours_valid', sql`${t.openFrom} < ${t.openTo}`),
+  ],
 );
 
-export const equipment = pgTable('equipment', {
-  id: id(),
-  name: text('name').notNull().unique(),
-  ...timestamps,
-});
+export const equipment = pgTable(
+  'equipment',
+  {
+    id: id(),
+    name: text('name').notNull().unique(),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('equipment_name_lower_idx').on(sql`lower(${t.name})`)],
+);
 
 export const roomEquipment = pgTable(
   'room_equipment',
