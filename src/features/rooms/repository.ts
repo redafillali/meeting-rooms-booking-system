@@ -70,8 +70,11 @@ export async function listRooms(db: Db) {
       capacity: rooms.capacity,
       floor: rooms.floor,
       active: rooms.active,
+      openFrom: rooms.openFrom,
+      openTo: rooms.openTo,
       siteId: rooms.siteId,
       siteName: sites.name,
+      timezone: sites.timezone,
     })
     .from(rooms)
     .innerJoin(sites, eq(sites.id, rooms.siteId))

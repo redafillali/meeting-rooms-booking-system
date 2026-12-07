@@ -3,7 +3,8 @@ import type { Db } from '@/server/db/client';
 import { insertAudit } from '@/server/audit';
 import { can, type Actor, type Permission } from '@/server/policies';
 import * as repo from './repository';
-import { equipmentSchema, idSchema, roomRulesSchema, roomSchema, siteSchema } from './schemas';
+import { idSchema } from '@/lib/schemas';
+import { equipmentSchema, roomRulesSchema, roomSchema, siteSchema } from './schemas';
 
 export class RoomsError extends Error {
   constructor(

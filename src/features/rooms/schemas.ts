@@ -1,17 +1,7 @@
 import { z } from 'zod';
+import { clockSchema as clock, optionalText } from '@/lib/schemas';
 
 const name = z.string().trim().min(1).max(100);
-const optionalText = (max: number) =>
-  z
-    .string()
-    .trim()
-    .max(max)
-    .optional()
-    .transform((v) => (v ? v : null));
-
-/** "08:30" or "24:00" (closing at midnight). */
-const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$|^24:00$/);
-
 const timeZone = z.string().refine((tz) => {
   try {
     new Intl.DateTimeFormat('en', { timeZone: tz });
@@ -58,5 +48,3 @@ export const roomSchema = z
     path: ['openTo'],
     message: 'closing time must be after opening time',
   });
-
-export const idSchema = z.object({ id: z.uuid() });

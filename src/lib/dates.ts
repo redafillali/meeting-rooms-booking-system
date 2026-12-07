@@ -48,3 +48,35 @@ export function localMinutes(date: Date, timeZone: string): number {
   const l = utcToLocal(date, timeZone);
   return l.hour * 60 + l.minute;
 }
+
+// ---- calendar dates as "YYYY-MM-DD" strings, independent of any time zone ----
+
+const ymdToUtc = (ymd: string) => new Date(`${ymd}T00:00:00Z`);
+const utcToYmd = (d: Date) => d.toISOString().slice(0, 10);
+
+export function addDays(ymd: string, days: number): string {
+  const d = ymdToUtc(ymd);
+  d.setUTCDate(d.getUTCDate() + days);
+  return utcToYmd(d);
+}
+
+/** Monday of the week containing the date (weeks start on Monday). */
+export function mondayOf(ymd: string): string {
+  const weekday = ymdToUtc(ymd).getUTCDay(); // 0 = Sunday
+  return addDays(ymd, -((weekday + 6) % 7));
+}
+
+/** Today's date as seen in a time zone. */
+export function todayIn(timeZone: string, now: Date): string {
+  const l = utcToLocal(now, timeZone);
+  return `${String(l.year).padStart(4, '0')}-${String(l.month).padStart(2, '0')}-${String(l.day).padStart(2, '0')}`;
+}
+
+/** The UTC instants bounding a local calendar day: [start, next day's start). */
+export function localDayBounds(ymd: string, timeZone: string): { start: Date; end: Date } {
+  const at = (s: string) => {
+    const [year, month, day] = s.split('-').map(Number) as [number, number, number];
+    return localToUtc({ year, month, day, hour: 0, minute: 0 }, timeZone);
+  };
+  return { start: at(ymd), end: at(addDays(ymd, 1)) };
+}
