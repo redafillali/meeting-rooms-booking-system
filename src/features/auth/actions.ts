@@ -2,11 +2,14 @@
 
 import { getLocale } from 'next-intl/server';
 import { headers } from 'next/headers';
+import { after } from 'next/server';
 import { redirect } from '@/i18n/navigation';
 import { clientIp } from '@/lib/ip';
 import { getConfig } from '@/server/config';
 import { getDb } from '@/server/db/client';
+import { getMailer } from '@/server/mail';
 import { login } from './login';
+import { confirmPasswordReset, requestPasswordReset, ResetError } from './reset';
 import { endSession } from './service';
 import { clearSessionCookie, readSessionCookie, setSessionCookie } from './session-cookie';
 
@@ -56,4 +59,48 @@ export async function logoutAction() {
   await endSession(getDb(), await readSessionCookie());
   await clearSessionCookie();
   redirect({ href: '/login', locale });
+}
+
+export type RequestResetState = { sent?: boolean };
+
+/** Same visible outcome whether or not the account exists; the work runs after the response (S3). */
+export async function requestResetAction(
+  _previous: RequestResetState,
+  formData: FormData,
+): Promise<RequestResetState> {
+  const locale = await getLocale();
+  const ip = clientIp((await headers()).get('x-forwarded-for'), getConfig().TRUSTED_PROXY_HOPS);
+  const email = formData.get('email');
+  const config = getConfig();
+
+  after(async () => {
+    try {
+      await requestPasswordReset(
+        { db: getDb(), mailer: getMailer(), appUrl: config.APP_URL },
+        { email, locale, ip },
+      );
+    } catch {
+      // Not shown to the caller; a failure must not reveal which addresses exist.
+    }
+  });
+  return { sent: true };
+}
+
+export type ConfirmResetState = { error?: ResetError['code'] | 'generic' };
+
+export async function confirmResetAction(
+  _previous: ConfirmResetState,
+  formData: FormData,
+): Promise<ConfirmResetState> {
+  const locale = await getLocale();
+  try {
+    await confirmPasswordReset(getDb(), {
+      token: formData.get('token'),
+      password: formData.get('password'),
+    });
+  } catch (e) {
+    return { error: e instanceof ResetError ? e.code : 'generic' };
+  }
+  redirect({ href: '/login', locale });
+  return {};
 }

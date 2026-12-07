@@ -5,3 +5,4 @@ export { login } from './login';
 export { generateToken, hashToken } from './domain/tokens';
 export { setSessionCookie } from './session-cookie';
 export { readSessionCookie } from './session-cookie';
+export { confirmPasswordReset, requestPasswordReset, ResetError } from './reset';

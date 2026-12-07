@@ -29,6 +29,13 @@
       "when": 1796508440471,
       "tag": "0003_login_attempts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796632886248,
+      "tag": "0004_password_resets",
+      "breakpoints": true
     }
   ]
 }

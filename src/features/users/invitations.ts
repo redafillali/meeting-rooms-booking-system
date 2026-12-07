@@ -1,15 +1,11 @@
-import { createTranslator } from 'next-intl';
 import { checkPassword, generateToken, hashPassword, hashToken } from '@/features/auth';
 import type { Db } from '@/server/db/client';
 import type { Mailer } from '@/server/mail';
+import { renderMail } from '@/server/mail/templates';
 import { can, type Actor } from '@/server/policies';
-import en from '../../../messages/en.json';
-import fr from '../../../messages/fr.json';
 import { INVITATION_TTL_HOURS, invitationExpiry, isInvitationUsable } from './domain/invitation';
 import * as repo from './repository';
 import { acceptInvitationSchema, inviteSchema } from './schemas';
-
-const MESSAGES = { en, fr };
 
 export class InvitationError extends Error {
   constructor(
@@ -46,16 +42,10 @@ export async function inviteUser(
     });
   });
 
-  const t = createTranslator({
-    locale,
-    messages: MESSAGES[locale],
-    namespace: 'Mail.invitation',
-  });
   const link = `${deps.appUrl}/${locale}/invitation/${token}`;
   await deps.mailer({
     to: email,
-    subject: t('subject'),
-    text: t('body', { link, hours: INVITATION_TTL_HOURS }),
+    ...renderMail(locale, 'invitation', { link, hours: INVITATION_TTL_HOURS }),
   });
 }
 

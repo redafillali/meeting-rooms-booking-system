@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
+import { Link } from '@/i18n/navigation';
 import { loginAction, type LoginState } from '../actions';
 
 const initial: LoginState = {};
@@ -44,6 +45,9 @@ export function LoginForm() {
       >
         {t('submit')}
       </button>
+      <Link href="/reset" className="text-sm underline">
+        {t('forgot')}
+      </Link>
     </form>
   );
 }

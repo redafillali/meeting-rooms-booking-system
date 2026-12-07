@@ -1,6 +1,6 @@
-import { and, eq, gte, inArray, or, sql } from 'drizzle-orm';
+import { and, eq, gte, inArray, isNull, or, sql } from 'drizzle-orm';
 import type { Db } from '@/server/db/client';
-import { loginAttempts, sessions, users } from '@/server/db/schema';
+import { loginAttempts, passwordResets, sessions, users } from '@/server/db/schema';
 
 export async function insertSession(
   db: Db,
@@ -91,4 +91,49 @@ export async function findLoginUser(db: Db, email: string) {
     .from(users)
     .where(sql`lower(${users.email}) = ${email}`);
   return row;
+}
+
+/** Open reset links of a user are replaced by the newest one. */
+export async function expireOpenResets(db: Db, userId: string, now: Date) {
+  await db
+    .update(passwordResets)
+    .set({ expiresAt: now })
+    .where(and(eq(passwordResets.userId, userId), isNull(passwordResets.usedAt)));
+}
+
+export async function insertReset(
+  db: Db,
+  row: { userId: string; tokenHash: string; expiresAt: Date },
+) {
+  await db.insert(passwordResets).values(row);
+}
+
+export async function findResetByHash(db: Db, tokenHash: string) {
+  const [row] = await db
+    .select()
+    .from(passwordResets)
+    .where(eq(passwordResets.tokenHash, tokenHash));
+  return row;
+}
+
+/** Atomic single use: only one concurrent caller gets a row back. */
+export async function markResetUsed(db: Db, id: string, now: Date): Promise<boolean> {
+  const rows = await db
+    .update(passwordResets)
+    .set({ usedAt: now })
+    .where(and(eq(passwordResets.id, id), isNull(passwordResets.usedAt)))
+    .returning({ id: passwordResets.id });
+  return rows.length === 1;
+}
+
+export async function findActiveUserById(db: Db, id: string) {
+  const [row] = await db
+    .select({ id: users.id, status: users.status })
+    .from(users)
+    .where(eq(users.id, id));
+  return row;
+}
+
+export async function setPasswordHash(db: Db, userId: string, passwordHash: string) {
+  await db.update(users).set({ passwordHash }).where(eq(users.id, userId));
 }

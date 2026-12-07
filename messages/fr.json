@@ -12,7 +12,8 @@
       "invalid_credentials": "Adresse e-mail ou mot de passe incorrect.",
       "rate_limited": "Trop de tentatives. Réessayez dans quelques minutes.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
-    }
+    },
+    "forgot": "Mot de passe oublié ?"
   },
   "Home": {
     "welcome": "Bienvenue, {name}",
@@ -22,6 +23,10 @@
     "invitation": {
       "subject": "Invitation à rejoindre Creno",
       "body": "Vous êtes invité(e) à rejoindre Creno, le système de réservation de salles.\n\nOuvrez ce lien pour choisir votre mot de passe et activer votre compte :\n{link}\n\nLe lien ne fonctionne qu'une fois et expire dans {hours} heures. Si vous n'attendiez pas cet e-mail, ignorez-le."
+    },
+    "passwordReset": {
+      "subject": "Réinitialisation de votre mot de passe Creno",
+      "body": "Quelqu'un a demandé la réinitialisation du mot de passe de votre compte Creno.\n\nOuvrez ce lien pour choisir un nouveau mot de passe :\n{link}\n\nLe lien ne fonctionne qu'une fois et expire dans {minutes} minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe reste inchangé."
     }
   },
   "Invitation": {
@@ -60,5 +65,24 @@
   },
   "HomeLinks": {
     "users": "Gérer les utilisateurs"
+  },
+  "Reset": {
+    "request": {
+      "title": "Mot de passe oublié ?",
+      "email": "Adresse e-mail",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte existe pour cette adresse, un e-mail contenant un lien de réinitialisation a été envoyé."
+    },
+    "confirm": {
+      "title": "Choisir un nouveau mot de passe",
+      "password": "Nouveau mot de passe (12 caractères minimum)",
+      "submit": "Changer le mot de passe",
+      "error": {
+        "invalid_token": "Ce lien de réinitialisation est invalide ou a expiré.",
+        "weak_password": "Ce mot de passe est trop faible. Utilisez au moins 12 caractères et évitez les mots de passe courants.",
+        "invalid_input": "Veuillez vérifier les champs et réessayer.",
+        "generic": "Une erreur est survenue. Veuillez réessayer."
+      }
+    }
   }
 }
