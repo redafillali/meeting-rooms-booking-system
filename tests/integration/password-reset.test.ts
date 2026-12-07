@@ -75,10 +75,24 @@ describe('requestPasswordReset', () => {
     expect((await pool.query('select 1 from password_resets')).rowCount).toBe(0);
   });
 
-  it('allows 3 requests per address, then stays silent', async () => {
+  it('allows 3 requests per address and IP, then stays silent', async () => {
     await member();
-    for (let i = 0; i < 5; i++) await ask('ada@example.test', `10.0.1.${i}`, minutes(i));
+    for (let i = 0; i < 5; i++) await ask('ada@example.test', '10.0.1.1', minutes(i));
     expect(sent).toHaveLength(3);
+  });
+
+  it('does not let one IP use up the owner allowance from another IP', async () => {
+    await member();
+    for (let i = 0; i < 5; i++) await ask('ada@example.test', '66.6.6.6', minutes(i));
+    await ask('ada@example.test', '10.0.9.9', minutes(6));
+    expect(sent).toHaveLength(4);
+    expect(sent[3]!.to).toBe('ada@example.test');
+  });
+
+  it('caps one address at 10 requests across many IPs', async () => {
+    await member();
+    for (let i = 0; i < 12; i++) await ask('ada@example.test', `10.0.4.${i}`, minutes(i));
+    expect(sent).toHaveLength(10);
   });
 
   it('allows 10 requests per IP across addresses, then stays silent', async () => {

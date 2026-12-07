@@ -25,6 +25,6 @@ describe('reset domain', () => {
 
   it('skips the IP limit when the IP is unknown', () => {
     expect(resetLimits('a@b.c', null).map((l) => l.key)).toEqual(['reset-email:a@b.c']);
-    expect(resetLimits('a@b.c', '1.2.3.4')).toHaveLength(2);
+    expect(resetLimits('a@b.c', '1.2.3.4')).toHaveLength(3);
   });
 });
