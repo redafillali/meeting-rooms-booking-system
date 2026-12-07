@@ -75,7 +75,6 @@
       "invalid_input": "Please check the fields and try again.",
       "not_found": "This user no longer exists.",
       "self_change": "You cannot change your own account here.",
-      "last_admin": "At least one active administrator must remain.",
       "generic": "Something went wrong. Please try again."
     }
   },

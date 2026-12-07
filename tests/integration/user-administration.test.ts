@@ -96,20 +96,17 @@ describe('changeRole', () => {
     expect(await code(changeRole(db, a, { userId: a.id, role: 'user' }))).toBe('self_change');
   });
 
-  it('refuses demoting the last active administrator', async () => {
+  it('lets an admin demote another admin, always leaving an active administrator', async () => {
     const a = await admin();
-    const only = await make.user({ role: 'admin', status: 'deactivated' });
-    const other = await make.user({ role: 'user' });
-    expect(await code(changeRole(db, a, { userId: other.id, role: 'admin' }))).toBe('none');
-    // two active admins now (a and other): demoting `other` is fine, then `a` is the last one
-    const third = actorOf(await make.user({ role: 'admin' }));
-    await changeRole(db, third, { userId: other.id, role: 'user' });
-    await changeRole(db, third, { userId: a.id, role: 'user' });
-    expect(
-      await code(
-        changeRole(db, actorOf({ id: only.id, role: 'admin' }), { userId: third.id, role: 'user' }),
-      ),
-    ).toBe('last_admin');
+    const other = await make.user({ role: 'admin' });
+    await changeRole(db, a, { userId: other.id, role: 'user' });
+    const { rows } = await pool.query(
+      "select count(*)::int as n from users where role = 'admin' and status = 'active'",
+    );
+    expect(rows[0].n).toBe(1);
+    // the remaining admin cannot demote or deactivate themselves
+    expect(await code(changeRole(db, a, { userId: a.id, role: 'user' }))).toBe('self_change');
+    expect(await code(setUserActive(db, a, { userId: a.id, active: false }))).toBe('self_change');
   });
 
   it('keeps one administrator when two demote each other at once', async () => {
@@ -119,10 +116,27 @@ describe('changeRole', () => {
       code(changeRole(db, a, { userId: b.id, role: 'user' })),
       code(changeRole(db, b, { userId: a.id, role: 'user' })),
     ]);
+    // The loser was demoted by the winner while waiting, so it is no longer allowed to act.
     expect(results.filter((r) => r === 'none')).toHaveLength(1);
-    expect(results.filter((r) => r === 'last_admin')).toHaveLength(1);
+    expect(results.filter((r) => r === 'forbidden')).toHaveLength(1);
     const { rows } = await pool.query("select count(*)::int as n from users where role = 'admin'");
     expect(rows[0].n).toBe(1);
+  });
+
+  it('refuses an actor demoted or deactivated after their session was read', async () => {
+    const stale = await admin();
+    const target = await make.user();
+    await pool.query("update users set role = 'user' where id = $1", [stale.id]);
+    expect(await code(changeRole(db, stale, { userId: target.id, role: 'manager' }))).toBe(
+      'forbidden',
+    );
+    await pool.query("update users set role = 'admin', status = 'deactivated' where id = $1", [
+      stale.id,
+    ]);
+    expect(await code(setUserActive(db, stale, { userId: target.id, active: false }))).toBe(
+      'forbidden',
+    );
+    expect((await roleOf(target.id)).status).toBe('active');
   });
 
   it('reports unknown users and bad input', async () => {
@@ -152,24 +166,13 @@ describe('setUserActive', () => {
     expect((await audit()).map((e) => e.action)).toEqual(['user.deactivated', 'user.reactivated']);
   });
 
-  it('refuses self-deactivation, non-admins and the last administrator', async () => {
+  it('refuses self-deactivation and non-admins', async () => {
     const a = await admin();
     expect(await code(setUserActive(db, a, { userId: a.id, active: false }))).toBe('self_change');
     const manager = actorOf(await make.user({ role: 'manager' }));
     expect(await code(setUserActive(db, manager, { userId: a.id, active: false }))).toBe(
       'forbidden',
     );
-    const other = actorOf(await make.user({ role: 'admin' }));
-    await setUserActive(db, other, { userId: a.id, active: false });
-    const stranger = await make.user({ role: 'admin', status: 'deactivated' });
-    expect(
-      await code(
-        setUserActive(db, actorOf({ id: stranger.id, role: 'admin' }), {
-          userId: other.id,
-          active: false,
-        }),
-      ),
-    ).toBe('last_admin');
   });
 
   it('is a no-op when the status already matches', async () => {

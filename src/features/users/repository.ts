@@ -68,14 +68,6 @@ export async function listUsers(db: Db) {
     .orderBy(users.email);
 }
 
-export async function countActiveAdmins(db: Db): Promise<number> {
-  const rows = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(and(eq(users.role, 'admin'), eq(users.status, 'active')));
-  return rows.length;
-}
-
 export async function findUserForUpdate(db: Db, id: string) {
   const [row] = await db
     .select({ id: users.id, role: users.role, status: users.status })

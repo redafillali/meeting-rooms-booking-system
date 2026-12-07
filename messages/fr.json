@@ -75,7 +75,6 @@
       "invalid_input": "Veuillez vérifier les champs et réessayer.",
       "not_found": "Cet utilisateur n'existe plus.",
       "self_change": "Vous ne pouvez pas modifier votre propre compte ici.",
-      "last_admin": "Au moins un administrateur actif doit rester.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
   },
