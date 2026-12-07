@@ -45,3 +45,12 @@ export async function markInvitationUsed(db: Db, id: string, now: Date): Promise
     .returning({ id: invitations.id });
   return rows.length === 1;
 }
+
+/** The identity used for permission checks, loaded fresh from the database. */
+export async function findActor(db: Db, id: string) {
+  const [row] = await db
+    .select({ id: users.id, role: users.role, status: users.status })
+    .from(users)
+    .where(eq(users.id, id));
+  return row && { id: row.id, role: row.role, active: row.status === 'active' };
+}

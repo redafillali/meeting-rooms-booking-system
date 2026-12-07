@@ -78,6 +78,9 @@ export async function acceptInvitation(
       if (!invitation || !isInvitationUsable(invitation, now)) {
         throw new InvitationError('invalid_token');
       }
+      // The inviter must still be allowed to invite: demotion or deactivation voids the link.
+      const inviter = await repo.findActor(t, invitation.invitedBy);
+      if (!inviter || !can(inviter, 'users:invite')) throw new InvitationError('invalid_token');
       if (!(await repo.markInvitationUsed(t, invitation.id, now))) {
         throw new InvitationError('invalid_token');
       }

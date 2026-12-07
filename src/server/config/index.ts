@@ -16,6 +16,8 @@ export const envSchema = z.object({
   // Both or neither: Mailpit in development needs no login.
   SMTP_USER: z.string().min(1).optional(),
   SMTP_PASSWORD: z.string().min(1).optional(),
+  /** Explicit opt-out of TLS for a trusted internal relay. Never needed with a public provider. */
+  SMTP_ALLOW_PLAINTEXT: z.stringbool().default(false),
   /**
    * Reverse proxies in front of the app that append to X-Forwarded-For. Required, no default:
    * a wrong guess lets clients choose their own address. Use 0 only when no proxy is in front.

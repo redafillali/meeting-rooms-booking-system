@@ -163,6 +163,19 @@ describe('acceptInvitation', () => {
     expect(await code(accept(token))).toBe('none');
   });
 
+  it.each([
+    ['demoted', "update users set role = 'user' where id = $1"],
+    ['deactivated', "update users set status = 'deactivated' where id = $1"],
+  ])('is void once the inviter is %s', async (_n, sql) => {
+    const admin = await adminActor();
+    await inviteUser(deps, admin, { email: 'bea@example.test', role: 'admin', locale: 'en' }, t0);
+    await pool.query(sql, [admin.id]);
+    expect(await code(accept(tokenOf(sent[0]!)))).toBe('invalid_token');
+    expect(
+      (await pool.query('select 1 from users where email = $1', ['bea@example.test'])).rowCount,
+    ).toBe(0);
+  });
+
   it('rejects bad input', async () => {
     expect(await code(accept('short'))).toBe('invalid_input');
     expect(await code(accept('x'.repeat(43), { name: '  ' }))).toBe('invalid_input');
