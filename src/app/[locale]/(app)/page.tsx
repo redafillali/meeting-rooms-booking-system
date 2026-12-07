@@ -15,6 +15,12 @@ export default async function Home() {
     <main className="flex flex-1 flex-col items-start gap-4 p-8">
       <p className="text-xl">{t('welcome', { name: user.name })}</p>
       <nav className="flex flex-col items-start gap-2">
+        <Link href="/planning" className="underline">
+          {links('planning')}
+        </Link>
+        <Link href="/bookings" className="underline">
+          {links('bookings')}
+        </Link>
         <Link href="/rooms" className="underline">
           {links('rooms')}
         </Link>

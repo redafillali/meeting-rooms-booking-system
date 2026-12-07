@@ -73,12 +73,49 @@ export async function addEquipment(name: string) {
   return rows[0].id as string;
 }
 
-export async function addRoom(siteId: string, name: string, capacity = 8) {
+export async function addRoom(
+  siteId: string,
+  name: string,
+  capacity = 8,
+  hours: { openFrom: string; openTo: string } = { openFrom: '08:00', openTo: '19:00' },
+) {
   const { rows } = await pool.query(
-    'insert into rooms (site_id, name, capacity) values ($1, $2, $3) returning id',
-    [siteId, name, capacity],
+    'insert into rooms (site_id, name, capacity, open_from, open_to) values ($1, $2, $3, $4, $5) returning id',
+    [siteId, name, capacity, hours.openFrom, hours.openTo],
   );
   return rows[0].id as string;
+}
+
+/** A booking at exact UTC instants, for rooms on a UTC site. */
+export async function addBookingAt(
+  roomId: string,
+  ownerEmail: string,
+  startIso: string,
+  endIso: string,
+  title = 'Existing booking',
+) {
+  const { rows } = await pool.query(
+    `insert into bookings (room_id, owner_id, title, period)
+     select $1, id, $4, tstzrange($2::timestamptz, $3::timestamptz) from users where email = $5
+     returning id`,
+    [roomId, startIso, endIso, title, ownerEmail],
+  );
+  return rows[0].id as string;
+}
+
+export async function bookingTitles(status = 'confirmed') {
+  const { rows } = await pool.query(
+    'select title from bookings where status = $1 order by lower(period)',
+    [status],
+  );
+  return rows.map((r) => r.title as string);
+}
+
+export async function outboxTypes() {
+  const { rows } = await pool.query(
+    'select type from notification_outbox order by created_at, type',
+  );
+  return rows.map((r) => r.type as string);
 }
 
 export async function addBooking(roomId: string, ownerEmail: string) {

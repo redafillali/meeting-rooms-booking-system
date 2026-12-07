@@ -87,7 +87,9 @@
     "users": "Gérer les utilisateurs",
     "rooms": "Salles",
     "sites": "Sites",
-    "equipment": "Équipement"
+    "equipment": "Équipement",
+    "planning": "Planning",
+    "bookings": "Mes réservations"
   },
   "Reset": {
     "request": {
@@ -180,5 +182,75 @@
     "name_taken": "Ce nom est déjà utilisé.",
     "site_has_rooms": "Ce site contient encore des salles. Supprimez-les ou déplacez-les d'abord.",
     "generic": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "Planning": {
+    "title": "Planning",
+    "day": "Jour",
+    "week": "Semaine",
+    "today": "Aujourd'hui",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "book": "Réserver cette salle",
+    "newBooking": "Nouvelle réservation",
+    "noSites": "Aucun site pour l'instant. Un administrateur doit d'abord en créer un.",
+    "noRooms": "Aucune salle dans ce site.",
+    "sites": "Sites",
+    "rooms": "Salles",
+    "room": "Salle",
+    "weekOf": "Semaine du {date}",
+    "now": "Maintenant",
+    "occupiedBy": "{owner}",
+    "capacity": "{count} personnes"
+  },
+  "Bookings": {
+    "title": "Mes réservations",
+    "upcoming": "À venir",
+    "past": "Passées",
+    "noUpcoming": "Aucune réservation à venir.",
+    "noPast": "Aucune réservation passée.",
+    "edit": "Modifier",
+    "cancel": "Annuler la réservation",
+    "room": "Salle",
+    "when": "Quand",
+    "titleCol": "Titre",
+    "newTitle": "Nouvelle réservation",
+    "editTitle": "Modifier la réservation",
+    "back": "Retour à mes réservations",
+    "form": {
+      "room": "Salle",
+      "date": "Date",
+      "start": "Début",
+      "end": "Fin",
+      "title": "Titre",
+      "description": "Description",
+      "attendees": "Nombre de personnes",
+      "create": "Réserver",
+      "save": "Enregistrer les modifications",
+      "timeNote": "Les heures sont celles de la salle.",
+      "owner": "Réservée par {name}",
+      "finished": "Cette réservation est terminée ou annulée et ne peut plus être modifiée.",
+      "noRoom": "Aucune salle n'est disponible pour l'instant."
+    },
+    "error": {
+      "forbidden": "Vous n'avez pas le droit de faire cela.",
+      "invalid_input": "Veuillez vérifier les champs et réessayer.",
+      "not_found": "Cette réservation ou cette salle n'existe plus.",
+      "room_inactive": "Cette salle est hors service.",
+      "rules": "Cette réservation ne respecte pas les règles de la salle :",
+      "conflict": "La salle est déjà réservée à ce moment.",
+      "cancelled": "Cette réservation a été annulée.",
+      "past": "Cette réservation est terminée.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    },
+    "violation": {
+      "invalid_period": "La fin doit être après le début.",
+      "too_short": "La réservation est plus courte que la durée minimale.",
+      "too_long": "La réservation est plus longue que la durée maximale.",
+      "outside_opening_hours": "La réservation est en dehors des heures d'ouverture.",
+      "too_soon": "La réservation commence trop tôt : un préavis plus long est exigé.",
+      "too_far_ahead": "La réservation est trop loin dans le temps.",
+      "over_capacity": "Il y a plus de personnes que la salle ne peut en accueillir."
+    },
+    "cancelled": "Réservation annulée."
   }
 }

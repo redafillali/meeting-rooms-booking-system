@@ -87,7 +87,9 @@
     "users": "Manage users",
     "rooms": "Rooms",
     "sites": "Sites",
-    "equipment": "Equipment"
+    "equipment": "Equipment",
+    "planning": "Planning",
+    "bookings": "My bookings"
   },
   "Reset": {
     "request": {
@@ -180,5 +182,75 @@
     "name_taken": "This name is already used.",
     "site_has_rooms": "This site still has rooms. Delete or move them first.",
     "generic": "Something went wrong. Please try again."
+  },
+  "Planning": {
+    "title": "Planning",
+    "day": "Day",
+    "week": "Week",
+    "today": "Today",
+    "previous": "Previous",
+    "next": "Next",
+    "book": "Book this room",
+    "newBooking": "New booking",
+    "noSites": "No site yet. An administrator must create one first.",
+    "noRooms": "No room in this site.",
+    "sites": "Sites",
+    "rooms": "Rooms",
+    "room": "Room",
+    "weekOf": "Week of {date}",
+    "now": "Now",
+    "occupiedBy": "{owner}",
+    "capacity": "{count} people"
+  },
+  "Bookings": {
+    "title": "My bookings",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "noUpcoming": "No upcoming booking.",
+    "noPast": "No past booking.",
+    "edit": "Edit",
+    "cancel": "Cancel booking",
+    "room": "Room",
+    "when": "When",
+    "titleCol": "Title",
+    "newTitle": "New booking",
+    "editTitle": "Edit booking",
+    "back": "Back to my bookings",
+    "form": {
+      "room": "Room",
+      "date": "Date",
+      "start": "Start",
+      "end": "End",
+      "title": "Title",
+      "description": "Description",
+      "attendees": "Number of people",
+      "create": "Book",
+      "save": "Save changes",
+      "timeNote": "Times are in the room's local time.",
+      "owner": "Booked by {name}",
+      "finished": "This booking is finished or cancelled and can no longer be changed.",
+      "noRoom": "No room is available yet."
+    },
+    "error": {
+      "forbidden": "You are not allowed to do this.",
+      "invalid_input": "Please check the fields and try again.",
+      "not_found": "This booking or room no longer exists.",
+      "room_inactive": "This room is out of service.",
+      "rules": "This booking breaks the rules of the room:",
+      "conflict": "The room is already booked at that time.",
+      "cancelled": "This booking was cancelled.",
+      "past": "This booking is finished.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "violation": {
+      "invalid_period": "The end must be after the start.",
+      "too_short": "The booking is shorter than the minimum duration.",
+      "too_long": "The booking is longer than the maximum duration.",
+      "outside_opening_hours": "The booking is outside the opening hours.",
+      "too_soon": "The booking starts too soon: more notice is required.",
+      "too_far_ahead": "The booking is too far ahead.",
+      "over_capacity": "There are more people than the room holds."
+    },
+    "cancelled": "Booking cancelled."
   }
 }

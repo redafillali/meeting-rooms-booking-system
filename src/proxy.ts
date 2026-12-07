@@ -19,6 +19,9 @@ function contentSecurityPolicy(nonce: string, dev: boolean) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     // Dev tooling injects inline styles, and a nonce would make browsers ignore 'unsafe-inline'.
     dev ? `style-src 'self' 'unsafe-inline'` : `style-src 'self' 'nonce-${nonce}'`,
+    // Planning grids position bookings with style attributes (top, height). A nonce cannot
+    // cover attributes, and attributes cannot run script, so only they get 'unsafe-inline'.
+    `style-src-attr 'unsafe-inline'`,
     `img-src 'self' data:`,
     `object-src 'none'`,
     `base-uri 'self'`,
