@@ -17,5 +17,48 @@
   "Home": {
     "welcome": "Bienvenue, {name}",
     "signOut": "Se déconnecter"
+  },
+  "Mail": {
+    "invitation": {
+      "subject": "Invitation à rejoindre Creno",
+      "body": "Vous êtes invité(e) à rejoindre Creno, le système de réservation de salles.\n\nOuvrez ce lien pour choisir votre mot de passe et activer votre compte :\n{link}\n\nLe lien ne fonctionne qu'une fois et expire dans {hours} heures. Si vous n'attendiez pas cet e-mail, ignorez-le."
+    }
+  },
+  "Invitation": {
+    "title": "Activer votre compte",
+    "name": "Nom complet",
+    "password": "Mot de passe (12 caractères minimum)",
+    "submit": "Activer le compte",
+    "error": {
+      "invalid_token": "Ce lien d'invitation est invalide ou a expiré.",
+      "weak_password": "Ce mot de passe est trop faible. Utilisez au moins 12 caractères et évitez les mots de passe courants.",
+      "invalid_input": "Veuillez vérifier les champs et réessayer.",
+      "email_taken": "Un compte existe déjà pour cette adresse.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "Users": {
+    "title": "Utilisateurs",
+    "invite": {
+      "title": "Inviter un utilisateur",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "submit": "Envoyer l'invitation",
+      "sent": "Invitation envoyée.",
+      "error": {
+        "forbidden": "Vous n'avez pas le droit d'inviter des utilisateurs.",
+        "invalid_input": "Veuillez vérifier les champs et réessayer.",
+        "email_taken": "Un compte existe déjà pour cette adresse.",
+        "generic": "Une erreur est survenue. Veuillez réessayer."
+      }
+    }
+  },
+  "Roles": {
+    "admin": "Administrateur",
+    "manager": "Gestionnaire de salles",
+    "user": "Utilisateur"
+  },
+  "HomeLinks": {
+    "users": "Gérer les utilisateurs"
   }
 }

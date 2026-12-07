@@ -17,5 +17,48 @@
   "Home": {
     "welcome": "Welcome, {name}",
     "signOut": "Sign out"
+  },
+  "Mail": {
+    "invitation": {
+      "subject": "You are invited to Creno",
+      "body": "You have been invited to Creno, the meeting room booking system.\n\nOpen this link to choose your password and activate your account:\n{link}\n\nThe link works once and expires in {hours} hours. If you did not expect this e-mail, ignore it."
+    }
+  },
+  "Invitation": {
+    "title": "Activate your account",
+    "name": "Full name",
+    "password": "Password (12 characters minimum)",
+    "submit": "Activate account",
+    "error": {
+      "invalid_token": "This invitation link is invalid or has expired.",
+      "weak_password": "This password is too weak. Use at least 12 characters and avoid common passwords.",
+      "invalid_input": "Please check the fields and try again.",
+      "email_taken": "An account already exists for this address.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Users": {
+    "title": "Users",
+    "invite": {
+      "title": "Invite a user",
+      "email": "E-mail address",
+      "role": "Role",
+      "submit": "Send invitation",
+      "sent": "Invitation sent.",
+      "error": {
+        "forbidden": "You are not allowed to invite users.",
+        "invalid_input": "Please check the fields and try again.",
+        "email_taken": "An account already exists for this address.",
+        "generic": "Something went wrong. Please try again."
+      }
+    }
+  },
+  "Roles": {
+    "admin": "Administrator",
+    "manager": "Room manager",
+    "user": "User"
+  },
+  "HomeLinks": {
+    "users": "Manage users"
   }
 }

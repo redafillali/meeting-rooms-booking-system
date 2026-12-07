@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import type { Db } from '@/server/db/client';
-import { users } from '@/server/db/schema';
+import { invitations, users } from '@/server/db/schema';
 
 export async function countAdmins(db: Db): Promise<number> {
   return (await db.select({ id: users.id }).from(users).where(eq(users.role, 'admin'))).length;
@@ -9,4 +9,39 @@ export async function countAdmins(db: Db): Promise<number> {
 export async function insertUser(db: Db, row: typeof users.$inferInsert) {
   const [created] = await db.insert(users).values(row).returning({ id: users.id });
   return created!;
+}
+
+export async function findUserByEmail(db: Db, email: string) {
+  const [row] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(sql`lower(${users.email}) = ${email}`);
+  return row;
+}
+
+export async function insertInvitation(db: Db, row: typeof invitations.$inferInsert) {
+  await db.insert(invitations).values(row);
+}
+
+/** Pending invitations for an address are replaced by the new one. */
+export async function expireOpenInvitations(db: Db, email: string, now: Date) {
+  await db
+    .update(invitations)
+    .set({ expiresAt: now })
+    .where(and(sql`lower(${invitations.email}) = ${email}`, isNull(invitations.usedAt)));
+}
+
+export async function findInvitationByHash(db: Db, tokenHash: string) {
+  const [row] = await db.select().from(invitations).where(eq(invitations.tokenHash, tokenHash));
+  return row;
+}
+
+/** Atomic single use: only one concurrent caller gets a row back. */
+export async function markInvitationUsed(db: Db, id: string, now: Date): Promise<boolean> {
+  const rows = await db
+    .update(invitations)
+    .set({ usedAt: now })
+    .where(and(eq(invitations.id, id), isNull(invitations.usedAt)))
+    .returning({ id: invitations.id });
+  return rows.length === 1;
 }

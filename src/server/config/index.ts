@@ -13,6 +13,9 @@ export const envSchema = z.object({
   SMTP_HOST: z.string().min(1),
   SMTP_PORT: z.coerce.number().int().positive(),
   SMTP_FROM: z.email(),
+  // Both or neither: Mailpit in development needs no login.
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASSWORD: z.string().min(1).optional(),
   /**
    * Reverse proxies in front of the app that append to X-Forwarded-For. Required, no default:
    * a wrong guess lets clients choose their own address. Use 0 only when no proxy is in front.
