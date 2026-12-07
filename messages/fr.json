@@ -84,7 +84,10 @@
     "user": "Utilisateur"
   },
   "HomeLinks": {
-    "users": "Gérer les utilisateurs"
+    "users": "Gérer les utilisateurs",
+    "rooms": "Salles",
+    "sites": "Sites",
+    "equipment": "Équipement"
   },
   "Reset": {
     "request": {
@@ -109,5 +112,73 @@
     "label": "Langue",
     "en": "English",
     "fr": "Français"
+  },
+  "Rooms": {
+    "title": "Salles",
+    "new": "Nouvelle salle",
+    "edit": "Modifier la salle",
+    "back": "Retour aux salles",
+    "empty": "Aucune salle pour l'instant.",
+    "list": {
+      "name": "Salle",
+      "site": "Site",
+      "capacity": "Capacité",
+      "floor": "Étage",
+      "equipment": "Équipement",
+      "status": "Statut",
+      "active": "En service",
+      "inactive": "Hors service",
+      "open": "Ouverte"
+    },
+    "form": {
+      "site": "Site",
+      "name": "Nom",
+      "capacity": "Capacité (personnes)",
+      "floor": "Étage",
+      "description": "Description",
+      "openFrom": "Ouvre à",
+      "openTo": "Ferme à",
+      "rules": "Règles de réservation",
+      "minDuration": "Durée minimale (minutes)",
+      "maxDuration": "Durée maximale (minutes)",
+      "minNotice": "Préavis minimal (minutes)",
+      "maxAdvance": "Réservation au plus tôt (jours à l'avance)",
+      "equipment": "Équipement",
+      "active": "En service",
+      "create": "Créer la salle",
+      "save": "Enregistrer la salle",
+      "delete": "Supprimer la salle",
+      "saved": "Enregistré.",
+      "deactivated": "Cette salle a des réservations : elle a été mise hors service au lieu d'être supprimée.",
+      "noSite": "Créez d'abord un site."
+    }
+  },
+  "Sites": {
+    "title": "Sites",
+    "add": "Ajouter un site",
+    "name": "Nom",
+    "timezone": "Fuseau horaire",
+    "address": "Adresse",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "saved": "Enregistré.",
+    "empty": "Aucun site pour l'instant."
+  },
+  "Equipment": {
+    "title": "Équipement",
+    "add": "Ajouter un équipement",
+    "name": "Nom",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "saved": "Enregistré.",
+    "empty": "Aucun équipement pour l'instant."
+  },
+  "RoomsError": {
+    "forbidden": "Vous n'avez pas le droit de faire cela.",
+    "invalid_input": "Veuillez vérifier les champs et réessayer.",
+    "not_found": "Cet élément n'existe plus.",
+    "name_taken": "Ce nom est déjà utilisé.",
+    "site_has_rooms": "Ce site contient encore des salles. Supprimez-les ou déplacez-les d'abord.",
+    "generic": "Une erreur est survenue. Veuillez réessayer."
   }
 }

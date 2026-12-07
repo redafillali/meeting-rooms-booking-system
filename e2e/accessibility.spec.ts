@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { ADMIN, resetDatabase } from './support/db';
+import { addEquipment, addRoom, addSite, ADMIN, resetDatabase } from './support/db';
 import { signIn } from './support/auth';
 
 test.beforeEach(resetDatabase);
@@ -34,6 +34,20 @@ for (const locale of ['en', 'fr']) {
     await page.goto(`/${locale}/users`);
     await page.locator('table').waitFor();
     await expectNoViolations(page);
+  });
+}
+
+for (const locale of ['en', 'fr']) {
+  test(`room administration pages have no WCAG A/AA violations (${locale})`, async ({ page }) => {
+    const siteId = await addSite('HQ', 'Africa/Casablanca');
+    const roomId = await addRoom(siteId, 'Atlas');
+    await addEquipment('Projector');
+    await signIn(page, ADMIN.email, ADMIN.password, locale);
+    for (const path of ['rooms', 'rooms/new', `rooms/${roomId}`, 'sites', 'equipment']) {
+      await page.goto(`/${locale}/${path}`);
+      await page.locator('main').waitFor();
+      await expectNoViolations(page);
+    }
   });
 }
 

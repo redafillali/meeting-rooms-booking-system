@@ -175,10 +175,21 @@ export async function updateRoom(db: Db, actor: Actor, input: unknown): Promise<
   await guarded(() =>
     db.transaction(async (tx) => {
       const t = tx as unknown as Db;
-      if (!(await repo.findRoom(t, id))) throw new RoomsError('not_found');
+      const existing = await repo.findRoom(t, id);
+      if (!existing) throw new RoomsError('not_found');
       const ids = await checkReferences(t, { siteId: data.siteId, equipmentIds });
       await repo.updateRoom(t, id, data);
       await repo.setRoomEquipment(t, id, ids);
+      // Same trail as removeRoom: taking a room out of service, or back in, is always recorded.
+      if (existing.active !== data.active) {
+        await insertAudit(t, {
+          actorId: actor.id,
+          action: data.active ? 'room.reactivated' : 'room.deactivated',
+          entity: 'room',
+          entityId: id,
+          details: { name: data.name },
+        });
+      }
     }),
   );
 }

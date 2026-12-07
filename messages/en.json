@@ -84,7 +84,10 @@
     "user": "User"
   },
   "HomeLinks": {
-    "users": "Manage users"
+    "users": "Manage users",
+    "rooms": "Rooms",
+    "sites": "Sites",
+    "equipment": "Equipment"
   },
   "Reset": {
     "request": {
@@ -109,5 +112,73 @@
     "label": "Language",
     "en": "English",
     "fr": "Français"
+  },
+  "Rooms": {
+    "title": "Rooms",
+    "new": "New room",
+    "edit": "Edit room",
+    "back": "Back to rooms",
+    "empty": "No rooms yet.",
+    "list": {
+      "name": "Room",
+      "site": "Site",
+      "capacity": "Capacity",
+      "floor": "Floor",
+      "equipment": "Equipment",
+      "status": "Status",
+      "active": "In service",
+      "inactive": "Out of service",
+      "open": "Open"
+    },
+    "form": {
+      "site": "Site",
+      "name": "Name",
+      "capacity": "Capacity (people)",
+      "floor": "Floor",
+      "description": "Description",
+      "openFrom": "Opens at",
+      "openTo": "Closes at",
+      "rules": "Booking rules",
+      "minDuration": "Minimum duration (minutes)",
+      "maxDuration": "Maximum duration (minutes)",
+      "minNotice": "Minimum notice (minutes)",
+      "maxAdvance": "Furthest booking ahead (days)",
+      "equipment": "Equipment",
+      "active": "In service",
+      "create": "Create room",
+      "save": "Save room",
+      "delete": "Delete room",
+      "saved": "Saved.",
+      "deactivated": "This room has bookings, so it was taken out of service instead of being deleted.",
+      "noSite": "Create a site first."
+    }
+  },
+  "Sites": {
+    "title": "Sites",
+    "add": "Add a site",
+    "name": "Name",
+    "timezone": "Time zone",
+    "address": "Address",
+    "save": "Save",
+    "delete": "Delete",
+    "saved": "Saved.",
+    "empty": "No sites yet."
+  },
+  "Equipment": {
+    "title": "Equipment",
+    "add": "Add equipment",
+    "name": "Name",
+    "save": "Save",
+    "delete": "Delete",
+    "saved": "Saved.",
+    "empty": "No equipment yet."
+  },
+  "RoomsError": {
+    "forbidden": "You are not allowed to do this.",
+    "invalid_input": "Please check the fields and try again.",
+    "not_found": "This item no longer exists.",
+    "name_taken": "This name is already used.",
+    "site_has_rooms": "This site still has rooms. Delete or move them first.",
+    "generic": "Something went wrong. Please try again."
   }
 }

@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { readSessionCookie, resolveSession } from '@/features/auth';
+import { requireUser } from '@/features/auth';
 import { listUsers } from '@/features/users/administration';
 import { InviteForm } from '@/features/users/components/invite-form';
 import { UserRow } from '@/features/users/components/user-row';
@@ -8,11 +8,14 @@ import { getDb } from '@/server/db/client';
 import { can } from '@/server/policies';
 
 export default async function UsersPage() {
-  const [t, locale] = await Promise.all([getTranslations('Users'), getLocale()]);
-  const user = await resolveSession(getDb(), await readSessionCookie());
+  const [t, locale, user] = await Promise.all([
+    getTranslations('Users'),
+    getLocale(),
+    requireUser(),
+  ]);
   // S6: authorization is checked on the server; hiding the link is cosmetic.
-  if (!user || !can(user, 'users:list')) {
-    redirect({ href: user ? '/' : '/login', locale });
+  if (!can(user, 'users:list')) {
+    redirect({ href: '/', locale });
     return null;
   }
 

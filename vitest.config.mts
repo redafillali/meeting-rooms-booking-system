@@ -8,6 +8,8 @@ export default defineConfig({
     globalSetup: ['tests/helpers/global-setup.ts'],
     // Integration files share one database, so they run one after another.
     fileParallelism: false,
+    // next-intl imports next/* subpaths without extensions, which plain Node cannot resolve.
+    server: { deps: { inline: [/next-intl/] } },
     coverage: {
       provider: 'v8',
       include: ['src/features/*/domain/**', 'src/server/policies/**'],

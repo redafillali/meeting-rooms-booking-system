@@ -1,1 +1,0 @@
-export { RoomsError } from './administration';

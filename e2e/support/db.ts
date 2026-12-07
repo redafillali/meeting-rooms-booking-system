@@ -57,3 +57,40 @@ export async function auditActions() {
   const { rows } = await pool.query('select action from audit_log order by at');
   return rows.map((r) => r.action as string);
 }
+
+export async function addSite(name: string, timezone = 'UTC') {
+  const { rows } = await pool.query(
+    'insert into sites (name, timezone) values ($1, $2) returning id',
+    [name, timezone],
+  );
+  return rows[0].id as string;
+}
+
+export async function addEquipment(name: string) {
+  const { rows } = await pool.query('insert into equipment (name) values ($1) returning id', [
+    name,
+  ]);
+  return rows[0].id as string;
+}
+
+export async function addRoom(siteId: string, name: string, capacity = 8) {
+  const { rows } = await pool.query(
+    'insert into rooms (site_id, name, capacity) values ($1, $2, $3) returning id',
+    [siteId, name, capacity],
+  );
+  return rows[0].id as string;
+}
+
+export async function addBooking(roomId: string, ownerEmail: string) {
+  await pool.query(
+    `insert into bookings (room_id, owner_id, title, period)
+     select $1, id, 'Weekly sync', tstzrange('2030-01-07 09:00+00', '2030-01-07 10:00+00')
+     from users where email = $2`,
+    [roomId, ownerEmail],
+  );
+}
+
+export async function roomRow(name: string) {
+  const { rows } = await pool.query('select active from rooms where name = $1', [name]);
+  return rows[0] as { active: boolean } | undefined;
+}

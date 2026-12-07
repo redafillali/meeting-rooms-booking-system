@@ -208,6 +208,16 @@ describe('rooms', () => {
     });
   });
 
+  it('audits taking a room out of service and back, whichever way it is done', async () => {
+    const admin = await as('admin');
+    const site = await createSite(db, admin, { name: 'HQ', timezone: 'UTC' });
+    const { id } = await createRoom(db, admin, roomInput(site.id));
+    await updateRoom(db, admin, { id, ...roomInput(site.id, { active: true, capacity: 10 }) });
+    await updateRoom(db, admin, { id, ...roomInput(site.id, { active: false }) });
+    await updateRoom(db, admin, { id, ...roomInput(site.id, { active: true }) });
+    expect((await audit()).map((a) => a.action)).toEqual(['room.deactivated', 'room.reactivated']);
+  });
+
   it('rejects bad references, duplicate names in a site and unknown rooms', async () => {
     const admin = await as('admin');
     const site = await createSite(db, admin, { name: 'HQ', timezone: 'UTC' });

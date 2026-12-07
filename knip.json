@@ -5,9 +5,7 @@
     "src/server/config/index.ts",
     "src/features/*/domain/*.ts",
     "tests/**/*.test.ts",
-    "e2e/**/*.spec.ts",
-    "e2e/global-setup.ts",
-    "playwright.config.ts"
+    "e2e/**/*.spec.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "tests/**/*.ts", "e2e/**/*.ts"],
   "ignoreDependencies": ["tailwindcss"]

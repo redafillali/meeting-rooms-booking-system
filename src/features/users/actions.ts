@@ -1,7 +1,7 @@
 'use server';
 
 import { getLocale } from 'next-intl/server';
-import { readSessionCookie, resolveSession, setSessionCookie, startSession } from '@/features/auth';
+import { requireUser, setSessionCookie, startSession } from '@/features/auth';
 import { redirect } from '@/i18n/navigation';
 import { getConfig } from '@/server/config';
 import { getDb } from '@/server/db/client';
@@ -40,14 +40,6 @@ export async function acceptInvitationAction(
   return {};
 }
 
-/** S6: identity comes from the session, never from the form. */
-async function requireActor(locale: string) {
-  const actor = await resolveSession(getDb(), await readSessionCookie());
-  if (!actor) redirect({ href: '/login', locale });
-  // redirect() never returns, so actor is set past this point.
-  return actor!;
-}
-
 export type InviteState = { error?: InvitationError['code'] | 'generic'; sent?: boolean };
 
 export async function inviteUserAction(
@@ -55,7 +47,7 @@ export async function inviteUserAction(
   formData: FormData,
 ): Promise<InviteState> {
   const locale = await getLocale();
-  const actor = await requireActor(locale);
+  const actor = await requireUser();
 
   try {
     await inviteUser({ db: getDb(), mailer: getMailer(), appUrl: getConfig().APP_URL }, actor, {
@@ -72,9 +64,9 @@ export async function inviteUserAction(
 export type AdminState = { error?: AdminError['code'] | 'generic'; done?: boolean };
 
 async function runAdminChange(
-  change: (actor: Awaited<ReturnType<typeof requireActor>>) => Promise<void>,
+  change: (actor: Awaited<ReturnType<typeof requireUser>>) => Promise<void>,
 ): Promise<AdminState> {
-  const actor = await requireActor(await getLocale());
+  const actor = await requireUser();
   try {
     await change(actor);
   } catch (e) {
