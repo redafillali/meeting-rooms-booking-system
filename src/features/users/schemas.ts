@@ -17,3 +17,7 @@ export const acceptInvitationSchema = z.object({
   password: z.string().max(1024),
   locale: z.enum(LOCALES),
 });
+
+export const changeRoleSchema = z.object({ userId: z.uuid(), role: z.enum(ROLES) });
+
+export const setActiveSchema = z.object({ userId: z.uuid(), active: z.boolean() });

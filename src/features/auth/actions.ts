@@ -21,17 +21,22 @@ export type LoginState = {
 
 let warnedUnknownIp = false;
 
-export async function loginAction(_previous: LoginState, formData: FormData): Promise<LoginState> {
-  const locale = await getLocale();
+/** Client IP for throttling; warns once per process when it cannot be determined. */
+async function requestIp(): Promise<string | null> {
   const ip = clientIp((await headers()).get('x-forwarded-for'), getConfig().TRUSTED_PROXY_HOPS);
-
   if (ip === null && !warnedUnknownIp) {
     warnedUnknownIp = true;
-    // Once per process, no personal data. Per-IP login throttling is off until this is fixed.
+    // Once per process, no personal data. Per-IP throttling is off until this is fixed.
     console.warn(
-      'login: client IP unknown, check TRUSTED_PROXY_HOPS and that the proxy sets X-Forwarded-For',
+      'auth: client IP unknown, check TRUSTED_PROXY_HOPS and that the proxy sets X-Forwarded-For',
     );
   }
+  return ip;
+}
+
+export async function loginAction(_previous: LoginState, formData: FormData): Promise<LoginState> {
+  const locale = await getLocale();
+  const ip = await requestIp();
 
   const email = formData.get('email');
   const echoed = typeof email === 'string' ? email : '';
@@ -69,7 +74,7 @@ export async function requestResetAction(
   formData: FormData,
 ): Promise<RequestResetState> {
   const locale = await getLocale();
-  const ip = clientIp((await headers()).get('x-forwarded-for'), getConfig().TRUSTED_PROXY_HOPS);
+  const ip = await requestIp();
   const email = formData.get('email');
   const config = getConfig();
 

@@ -56,6 +56,27 @@
         "email_taken": "An account already exists for this address.",
         "generic": "Something went wrong. Please try again."
       }
+    },
+    "list": {
+      "title": "Accounts",
+      "email": "E-mail",
+      "name": "Name",
+      "role": "Role",
+      "status": "Status",
+      "save": "Save role",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "active": "Active",
+      "deactivated": "Deactivated",
+      "done": "Saved."
+    },
+    "error": {
+      "forbidden": "You are not allowed to do this.",
+      "invalid_input": "Please check the fields and try again.",
+      "not_found": "This user no longer exists.",
+      "self_change": "You cannot change your own account here.",
+      "last_admin": "At least one active administrator must remain.",
+      "generic": "Something went wrong. Please try again."
     }
   },
   "Roles": {

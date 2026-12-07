@@ -56,6 +56,27 @@
         "email_taken": "Un compte existe déjà pour cette adresse.",
         "generic": "Une erreur est survenue. Veuillez réessayer."
       }
+    },
+    "list": {
+      "title": "Comptes",
+      "email": "E-mail",
+      "name": "Nom",
+      "role": "Rôle",
+      "status": "Statut",
+      "save": "Enregistrer le rôle",
+      "deactivate": "Désactiver",
+      "reactivate": "Réactiver",
+      "active": "Actif",
+      "deactivated": "Désactivé",
+      "done": "Enregistré."
+    },
+    "error": {
+      "forbidden": "Vous n'avez pas le droit de faire cela.",
+      "invalid_input": "Veuillez vérifier les champs et réessayer.",
+      "not_found": "Cet utilisateur n'existe plus.",
+      "self_change": "Vous ne pouvez pas modifier votre propre compte ici.",
+      "last_admin": "Au moins un administrateur actif doit rester.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
     }
   },
   "Roles": {
